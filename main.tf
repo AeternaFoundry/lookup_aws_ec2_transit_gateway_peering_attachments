@@ -10,5 +10,12 @@ data "aws_ec2_transit_gateway_peering_attachments" "ec2_transit_gateway_peering_
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
